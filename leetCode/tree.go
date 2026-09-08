@@ -116,3 +116,35 @@ func postorder(root *Node) []int {
 }
 
 
+// https://leetcode.com/problems/extract-kth-character-from-the-rope-tree/description/
+/**
+ * Definition for a rope tree node.
+ * type RopeTreeNode struct {
+ * 	   len   int
+ * 	   val   string
+ * 	   left  *RopeTreeNode
+ * 	   right *RopeTreeNode
+ * }
+ */
+
+func getKthCharacter(root *RopeTreeNode, k int) byte {
+    var sb strings.Builder
+    var preorder func(node *RopeTreeNode)
+    preorder = func(node *RopeTreeNode) {
+        if node == nil {
+            return
+        }
+
+        sb.WriteString(node.val)
+        if sb.Len() >= k {
+            return
+        }
+
+        preorder(node.left)
+        preorder(node.right)
+    }
+
+    preorder(root)
+
+    return sb.String()[k-1]
+}
