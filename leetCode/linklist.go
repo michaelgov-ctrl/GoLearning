@@ -518,3 +518,40 @@ func printLinkedListInReverse(head ImmutableListNode) {
         head = head.getNext()
     }
 }
+
+// https://leetcode.com/problems/linked-list-frequency/description/
+
+/**
+ * Definition for singly-linked list.
+ * type ListNode struct {
+ *     Val int
+ *     Next *ListNode
+ * }
+ */
+
+func frequenciesOfElements(head *ListNode) *ListNode {
+    freq := make(map[int]int)
+    var traverse func(node *ListNode)
+    traverse = func(node *ListNode) {
+        if node == nil {
+            return
+        }
+        freq[node.Val]++
+        traverse(node.Next)
+    }
+    traverse(head)
+    return mapToLinkedList(freq)
+}
+
+func mapToLinkedList(m map[int]int) *ListNode {
+    res := &ListNode{}
+    curr := res
+    for _, v := range m {
+        curr.Next = &ListNode{
+            Val: v,
+        }
+        curr = curr.Next
+    }
+
+    return res.Next
+}
