@@ -148,3 +148,39 @@ func getKthCharacter(root *RopeTreeNode, k int) byte {
 
     return sb.String()[k-1]
 }
+
+// https://leetcode.com/problems/find-all-the-lonely-nodes/description/
+/**
+ * Definition for a binary tree node.
+ * type TreeNode struct {
+ *     Val int
+ *     Left *TreeNode
+ *     Right *TreeNode
+ * }
+ */
+
+func getLonelyNodes(root *TreeNode) []int {
+    var res []int
+    var preorder func(node *TreeNode)
+    preorder = func(node *TreeNode) {
+        if node == nil {
+            return
+        }
+
+        if node.Left != nil && node.Right == nil {
+            res = append(res, node.Left.Val)
+        }
+
+        if node.Left == nil && node.Right != nil {
+            res = append(res, node.Right.Val)
+        }
+
+        preorder(node.Left)
+        preorder(node.Right)
+    }
+
+    preorder(root)
+
+    return res
+}
+
