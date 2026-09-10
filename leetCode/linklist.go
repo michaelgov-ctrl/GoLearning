@@ -586,3 +586,17 @@ func mergeTwoLists(l1 *ListNode, l2 *ListNode) *ListNode {
     }
     return res.Next
 }
+
+// https://leetcode.com/problems/delete-node-in-a-linked-list/description/
+// delete self
+/**
+ * Definition for singly-linked list.
+ * type ListNode struct {
+ *     Val int
+ *     Next *ListNode
+ * }
+ */
+
+func deleteNode(node *ListNode) {
+    *node = *node.Next
+}
