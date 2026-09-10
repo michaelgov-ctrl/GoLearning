@@ -210,3 +210,37 @@ func maxDepth(root *Node) int {
 
     return traverse(root)
 }
+
+// https://leetcode.com/problems/count-nodes-equal-to-average-of-subtree/description
+/**
+ * Definition for a binary tree node.
+ * type TreeNode struct {
+ *     Val int
+ *     Left *TreeNode
+ *     Right *TreeNode
+ * }
+ */
+
+func averageOfSubtree(root *TreeNode) int {
+    var res int
+    var postOrder func(node *TreeNode) (int, int)
+    postOrder = func(node *TreeNode) (totalSum, totalCount int) {
+        if node == nil {
+            return
+        }
+
+        leftSum, leftCount := postOrder(node.Left)
+        rightSum, rightCount := postOrder(node.Right)
+        totalSum = leftSum + rightSum + node.Val
+        totalCount = leftCount + rightCount + 1
+        if totalSum/totalCount == node.Val {
+            res++
+        }
+
+        return
+    }
+
+    _, _ = postOrder(root)
+    
+    return res
+}
