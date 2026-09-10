@@ -184,3 +184,29 @@ func getLonelyNodes(root *TreeNode) []int {
     return res
 }
 
+// https://leetcode.com/problems/maximum-depth-of-n-ary-tree/description/
+/**
+ * Definition for a Node.
+ * type Node struct {
+ *     Val int
+ *     Children []*Node
+ * }
+ */
+
+func maxDepth(root *Node) int {
+    var traverse func(n *Node) int
+    traverse = func(n *Node) int {
+        if n == nil {
+            return 0
+        }
+
+        depth := 1
+        for _, c := range n.Children {
+            depth = max(depth, traverse(c)+1)
+        }
+
+        return depth
+    }
+
+    return traverse(root)
+}
