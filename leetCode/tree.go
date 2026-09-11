@@ -244,3 +244,31 @@ func averageOfSubtree(root *TreeNode) int {
     
     return res
 }
+
+// https://leetcode.com/problems/path-sum/description/
+/**
+ * Definition for a binary tree node.
+ * type TreeNode struct {
+ *     Val int
+ *     Left *TreeNode
+ *     Right *TreeNode
+ * }
+ */
+
+func hasPathSum(root *TreeNode, targetSum int) bool { 
+    var traverse func(node *TreeNode, target int) bool
+    traverse = func(node *TreeNode, target int) bool {
+        if node == nil {
+            return false
+        }
+
+        if node.Left == nil && node.Right == nil && target - node.Val == 0 {
+            return true
+        }
+
+        return traverse(node.Left, target-node.Val) || traverse(node.Right, target-node.Val)
+    }
+
+    return traverse(root, targetSum)
+}
+
