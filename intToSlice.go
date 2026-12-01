@@ -70,3 +70,14 @@ func decimalRepresentation(n int) []int {
     }
     return res
 }
+
+// https://leetcode.com/problems/find-the-mirror-exception/description/
+// reverse number
+func mirrorNum(num int) int {
+    reversed := 0
+    for num := num; num > 0; num /= 10 {
+        reversed = reversed*10 + num%10
+    }
+    
+    return reversed
+}
