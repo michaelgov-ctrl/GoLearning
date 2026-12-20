@@ -129,3 +129,18 @@ func largestInteger(nums []int, k int) int {
 
     return res
 }
+
+// https://leetcode.com/problems/sum-of-subarray-ranges/description
+// min and max changes when we move right border of subarray j -> j + 1. If nums[j + 1] < min then new min = nums[j + 1] else min doesn't change, the same works for max.
+func subArrayRanges(nums []int) int64 {
+    var sum int
+    for i, minimum := range nums {
+        maximum := minimum
+        for _, n := range nums[i+1:] {
+            minimum, maximum = min(minimum, n), max(maximum, n)
+            sum += maximum - minimum
+        }
+    }
+    return int64(sum)
+}
+
